@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil Técnico Clínico — Miguel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --navy:       #0d2244;
+    --blue:       #1a4a8a;
+    --mid:        #2e6fc4;
+    --sky:        #d4e8f8;
+    --sky-light:  #edf5fc;
+    --white:      #ffffff;
+    --ink:        #141c2e;
+    --muted:      #5a6a80;
+    --warn:       #c44b0a;
+    --warn-bg:    #fff3ee;
+    --ok:         #1a6e40;
+    --ok-bg:      #eaf6ee;
+    --alert:      #8a5a00;
+    --alert-bg:   #fff8e6;
+    --alt:        #f3f8fd;
+    --border:     #bdd6ec;
+    --radius:     6px;
+    --shadow:     0 2px 18px rgba(13,34,68,.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f4f9;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .page { box-shadow: none; border-radius: 0; margin: 0; max-width: 100%; }
+    .no-print { display: none; }
+    .section { break-inside: avoid; }
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 960px;
+    margin: 28px auto;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER BANNER ── */
+  .banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--mid) 100%);
+    padding: 36px 44px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 400px 300px at 90% -10%, rgba(46,111,196,.45), transparent),
+      repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,.02) 30px, rgba(255,255,255,.02) 31px);
+  }
+  .banner-inner { position: relative; }
+  .banner-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(180,210,255,.75);
+    margin-bottom: 8px;
+  }
+  .banner h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .banner h1 span { color: #7ab8f5; }
+  .banner-sub {
+    color: rgba(200,225,255,.78);
+    font-size: 12.5px; font-weight: 300;
+    letter-spacing: .04em;
+  }
+  .banner-meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 40px;
+    padding: 5px 14px;
+    display: flex; align-items: center; gap: 7px;
+    backdrop-filter: blur(4px);
+  }
+  .meta-chip .mc-label { color: rgba(180,210,255,.7); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+  .meta-chip .mc-val   { color: var(--white); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; }
+
+  /* ── BODY ── */
+  .body { padding: 32px 44px 44px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 30px; }
+  .section-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    background: var(--navy); color: var(--white);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px; font-weight: 400;
+    color: var(--navy);
+    border-bottom: 2px solid var(--sky);
+    padding-bottom: 5px;
+    flex: 1;
+    letter-spacing: .01em;
+  }
+
+  /* ── TABLE BASE ── */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 500;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 11.5px;
+    letter-spacing: .04em;
+  }
+  thead th:first-child { border-radius: var(--radius) 0 0 0; }
+  thead th:last-child  { border-radius: 0 var(--radius) 0 0; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child  { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: var(--alt); }
+  tbody td {
+    padding: 8px 12px;
+    vertical-align: middle;
+    background: var(--white);
+  }
+  tbody tr:nth-child(even) td { background: var(--alt); }
+  td.label { font-weight: 500; color: var(--navy); white-space: nowrap; }
+  td.mono  { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 12px; }
+
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* ── BADGE STATUS ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: .03em;
+  }
+  .badge::before { content:''; width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+  .badge.ok     { background: var(--ok-bg);    color: var(--ok);    border:1px solid #a8dbb8; }
+  .badge.ok::before     { background: var(--ok); }
+  .badge.warn   { background: var(--warn-bg);  color: var(--warn);  border:1px solid #f0b998; }
+  .badge.warn::before   { background: var(--warn); }
+  .badge.alert  { background: var(--alert-bg); color: var(--alert); border:1px solid #f0d48a; }
+  .badge.alert::before  { background: var(--alert); }
+
+  /* ── GRID 2-COL ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+
+  /* ── KPIS ── */
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .kpi::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .kpi.kpi-ok::before    { background: var(--ok); }
+  .kpi.kpi-warn::before  { background: var(--warn); }
+  .kpi.kpi-alert::before { background: var(--alert); }
+  .kpi.kpi-blue::before  { background: var(--mid); }
+  .kpi-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val   { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .kpi-unit  { font-size: 11px; color: var(--muted); }
+  .kpi-badge { margin-top: 8px; }
+
+  /* ── NOTE BOX ── */
+  .note {
+    background: var(--sky-light);
+    border-left: 3px solid var(--mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 14px;
+    font-size: 11.5px; color: var(--muted);
+    font-style: italic; line-height: 1.55;
+    margin-top: 8px;
+  }
+  .note strong { color: var(--navy); font-style: normal; }
+
+  /* ── VALORACIÓN TABLE ── */
+  .val-domain {
+    font-weight: 600; color: var(--navy); font-size: 12px;
+  }
+  .val-finding { color: var(--ink); font-size: 12px; }
+  .val-rec {
+    color: var(--muted); font-size: 11.5px; font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 44px;
+    font-size: 11px; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .footer-refs { line-height: 1.8; }
+  .footer-stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--border);
+    text-align: right;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--navy); color: var(--white);
+    border: none; border-radius: 40px;
+    padding: 10px 22px; font-size: 13px; font-weight: 500;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(13,34,68,.3);
+    transition: background .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .print-btn:hover { background: var(--mid); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .body, .footer { padding-left: 20px; padding-right: 20px; }
+    .banner { padding: 24px 20px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-inner">
+      <div class="banner-label">Proyecto de Investigación · Carrera 10K</div>
+      <h1>Perfil Técnico <span>Clínico</span></h1>
+      <div class="banner-sub">Evaluación Morfofuncional y de Actividad Física del Participante</div>
+      <div class="banner-meta">
+        <div class="meta-chip">
+          <span class="mc-label">Sexo</span>
+          <span class="mc-val">Masculino</span>
+        </div>
+        <div class="meta-chip">
+          <span class="mc-label">Edad</span>
+          <span class="mc-val">34 años</span>
+        </div>
+        <div class="meta-chip">
+          <span class="mc-label">Distancia</span>
+          <span class="mc-val">10 km</span>
+        </div>
+        <div class="meta-chip">
+          <span class="mc-label">Tiempo (chip)</span>
+          <span class="mc-val">56 min 57 s</span>
+        </div>
+        <div class="meta-chip">
+          <span class="mc-label">1ª participación</span>
+          <span class="mc-val">Sí</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── ÍNDICES CLAVE KPI ── -->
+    <div class="grid3" style="margin-top:4px;">
+      <div class="kpi kpi-warn">
+        <div class="kpi-label">IMC</div>
+        <div class="kpi-val">25.96</div>
+        <div class="kpi-unit">kg/m²</div>
+        <div class="kpi-badge"><span class="badge warn">Sobrepeso</span></div>
+      </div>
+      <div class="kpi kpi-ok">
+        <div class="kpi-label">ICC</div>
+        <div class="kpi-val">0.857</div>
+        <div class="kpi-unit">cintura / cadera</div>
+        <div class="kpi-badge"><span class="badge ok">Riesgo bajo</span></div>
+      </div>
+      <div class="kpi kpi-alert">
+        <div class="kpi-label">Cintura / Talla</div>
+        <div class="kpi-val">0.508</div>
+        <div class="kpi-unit">índice</div>
+        <div class="kpi-badge"><span class="badge alert">Alerta &gt; 0.50</span></div>
+      </div>
+      <div class="kpi kpi-ok">
+        <div class="kpi-label">% Grasa corporal</div>
+        <div class="kpi-val">12.26</div>
+        <div class="kpi-unit">%</div>
+        <div class="kpi-badge"><span class="badge ok">Normal</span></div>
+      </div>
+    </div>
+
+    <!-- ── I. ANTROPOMETRÍA BÁSICA ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">I</div>
+        <div class="section-title">Medidas Antropométricas Básicas</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Variable</th><th>Valor</th><th>Unidad</th><th>Referencia (OMS)</th><th>Estado</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="label">Peso corporal</td><td class="mono">73.45</td><td>kg</td><td>IMC-dependiente</td><td>—</td></tr>
+            <tr><td class="label">Talla</td><td class="mono">168.2</td><td>cm</td><td>—</td><td>—</td></tr>
+            <tr><td class="label">Perímetro de cintura</td><td class="mono">85.4</td><td>cm</td><td>&lt; 94 cm (hombre)</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td class="label">Perímetro de cadera</td><td class="mono">99.7</td><td>cm</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── II. PLIEGUES CUTÁNEOS ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">II</div>
+        <div class="section-title">Composición Corporal — Pliegues Cutáneos</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Sitio anatómico</th><th>Valor (mm)</th><th>Rango normal (H)</th><th>Interpretación</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="label">Pliegue tricipital</td><td class="mono">11</td><td>8 – 15 mm</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td class="label">Pliegue suprailíaco</td><td class="mono">13</td><td>5 – 15 mm</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td class="label">Pliegue subescapular</td><td class="mono">15</td><td>7 – 16 mm</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td class="label" style="color:var(--navy);font-weight:700">Σ 3 pliegues</td><td class="mono" style="font-size:14px">39</td><td>mm (subtotal)</td><td style="font-size:11px;color:var(--muted)">Base para cálculo % grasa (Durnin &amp; Womersley)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Método:</strong> Ecuación de Durnin &amp; Womersley (1974), adaptada por sexo y edad. Porcentaje de grasa derivado de densidad corporal estimada.</div>
+    </div>
+
+    <!-- ── III. ÍNDICES DERIVADOS ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">III</div>
+        <div class="section-title">Índices Antropométricos Derivados</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Índice</th><th>Valor</th><th>Clasificación</th><th>Punto de corte</th><th>Relevancia clínica</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="label">IMC (kg/m²)</td>
+              <td class="mono">25.96</td>
+              <td><span class="badge warn">Sobrepeso</span></td>
+              <td>≥ 25.0 (OMS)</td>
+              <td>Riesgo metabólico leve; sin obesidad establecida</td>
+            </tr>
+            <tr>
+              <td class="label">ICC (cintura/cadera)</td>
+              <td class="mono">0.857</td>
+              <td><span class="badge ok">Riesgo bajo</span></td>
+              <td>&lt; 0.90 — H (OMS)</td>
+              <td>Distribución adiposa dentro de límite seguro</td>
+            </tr>
+            <tr>
+              <td class="label">Índice Cintura/Talla</td>
+              <td class="mono">0.508</td>
+              <td><span class="badge alert">Alerta</span></td>
+              <td>&gt; 0.50 (Ashwell 2005)</td>
+              <td>Leve exceso de grasa central; requiere seguimiento</td>
+            </tr>
+            <tr>
+              <td class="label">% Grasa corporal</td>
+              <td class="mono">12.26 %</td>
+              <td><span class="badge ok">Normal</span></td>
+              <td>10 – 20 % (H adulto)</td>
+              <td>Composición corporal adecuada para la edad</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── IV. CARDIOVASCULAR ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">IV</div>
+        <div class="section-title">Parámetros Cardiovasculares en Reposo</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Parámetro</th><th>Valor</th><th>Unidad</th><th>Referencia</th><th>Estado</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="label">Presión arterial sistólica (PAS)</td>
+              <td class="mono">127</td><td>mmHg</td>
+              <td>&lt; 120 mmHg (normal)</td>
+              <td><span class="badge warn">PA elevada</span></td>
+            </tr>
+            <tr>
+              <td class="label">Presión arterial diastólica (PAD)</td>
+              <td class="mono">71</td><td>mmHg</td>
+              <td>&lt; 80 mmHg</td>
+              <td><span class="badge ok">Normal</span></td>
+            </tr>
+            <tr>
+              <td class="label">Frecuencia cardíaca (FC)</td>
+              <td class="mono">80</td><td>lpm</td>
+              <td>60 – 100 lpm</td>
+              <td><span class="badge ok">Normal</span></td>
+            </tr>
+            <tr>
+              <td class="label">Saturación de O₂ (SpO₂)</td>
+              <td class="mono">95 %</td><td>%</td>
+              <td>≥ 95 % (a altitud)</td>
+              <td><span class="badge alert">Límite</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Contexto de altitud:</strong> Cochabamba, Bolivia (~2.558 msnm). La SpO₂ de 95% corresponde al límite inferior aceptable para residentes crónicos. La PAS de 127 mmHg clasifica como <em>PA elevada</em> según ACC/AHA 2017 (120–129 mmHg sin hipertensión estadio 1). Se recomienda seguimiento y evaluación de respuesta tensional al esfuerzo.</div>
+    </div>
+
+    <!-- ── V. ACTIVIDAD FÍSICA IPAQ ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">V</div>
+        <div class="section-title">Nivel de Actividad Física — Cuestionario IPAQ</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Dominio / Variable</th><th>Valor</th><th>Unidad</th><th>Interpretación</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="label">MET-min/sem — Actividad vigorosa</td><td class="mono">1.440</td><td>MET-min/sem</td><td>Alta intensidad</td></tr>
+            <tr><td class="label">MET-min/sem — Actividad moderada</td><td class="mono">240</td><td>MET-min/sem</td><td>Intensidad moderada</td></tr>
+            <tr><td class="label">MET-min/sem — Caminata</td><td class="mono">693</td><td>MET-min/sem</td><td>Actividad de base</td></tr>
+            <tr>
+              <td class="label" style="font-weight:700;color:var(--navy)">MET total semanal</td>
+              <td class="mono" style="font-size:14px">2.373</td>
+              <td>MET-min/sem</td>
+              <td>Activo — supera umbral IPAQ High (&gt; 1.500)</td>
+            </tr>
+            <tr><td class="label">Tiempo sentado</td><td class="mono">300</td><td>min/día</td><td>5 h/día — sedentarismo intermedio</td></tr>
+            <tr><td class="label">Km por semana (entrenamiento)</td><td class="mono">0</td><td>km</td><td>Sin entrenamiento estructurado de carrera</td></tr>
+            <tr><td class="label">Días de entrenamiento / semana</td><td class="mono">1</td><td>días</td><td>Participación esporádica</td></tr>
+            <tr><td class="label">Años de entrenamiento en carrera</td><td class="mono">0</td><td>años</td><td>Corredor debutante</td></tr>
+            <tr>
+              <td colspan="4" style="background:var(--sky-light);padding:10px 14px;">
+                <strong style="color:var(--navy);font-size:12px;">Categoría IPAQ: </strong>
+                <span class="badge ok" style="font-size:12px;">HIGH — Alta actividad física</span>
+                <span style="color:var(--muted);font-size:11.5px;margin-left:8px;">MET total ≥ 1.500 MET-min/sem con actividad vigorosa ≥ 3 días/semana o combinación equivalente</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── VI. RENDIMIENTO DEPORTIVO ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">VI</div>
+        <div class="section-title">Rendimiento Deportivo — Carrera 10K</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Variable</th><th>Valor obtenido</th><th>Referencia</th><th>Interpretación</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="label">Tiempo de carrera (chip)</td><td class="mono">56 min 57 s</td><td>&lt; 45 min (amateur élite)</td><td>Rendimiento recreativo — debutante</td></tr>
+            <tr><td class="label">Velocidad media estimada</td><td class="mono">~10.6 km/h</td><td>—</td><td>Ritmo de base para seguimiento longitudinal</td></tr>
+            <tr><td class="label">Mejor tiempo previo</td><td class="mono">N/A</td><td>—</td><td>Primera participación — sin referencia previa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── VII. VALORACIÓN INTEGRADA ── -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">VII</div>
+        <div class="section-title">Valoración Clínica Integrada</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Dominio</th><th>Hallazgo principal</th><th>Recomendación</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="val-domain">Composición corporal</td>
+              <td class="val-finding">Sobrepeso por IMC (25.96); % grasa normal (12.26%); ICC dentro de rango seguro; índice cintura/talla ligeramente elevado</td>
+              <td class="val-rec">Reducción de grasa visceral mediante ejercicio aeróbico progresivo y ajuste dietético hipocalórico moderado</td>
+            </tr>
+            <tr>
+              <td class="val-domain">Riesgo cardiovascular</td>
+              <td class="val-finding">PAS elevada (127 mmHg, sin criterios HTA); FC y PAD normales; SpO₂ en límite inferior para la altitud</td>
+              <td class="val-rec">Control tensional en seguimiento; evaluación de respuesta cardiovascular al esfuerzo (prueba de esfuerzo incremental)</td>
+            </tr>
+            <tr>
+              <td class="val-domain">Actividad física</td>
+              <td class="val-finding">IPAQ categoría High; 1.440 MET-min/sem vigorosos; sin entrenamiento estructurado de carrera (debutante)</td>
+              <td class="val-rec">Plan de entrenamiento progresivo en carrera (método Galloway o run-walk); incremento gradual de días/km semanales</td>
+            </tr>
+            <tr>
+              <td class="val-domain">Rendimiento deportivo</td>
+              <td class="val-finding">Debut absoluto en 10K; tiempo chip 56:57; sin mejor tiempo previo de referencia</td>
+              <td class="val-rec">Establecer tiempo base para seguimiento longitudinal; reevaluación al completar primer ciclo de entrenamiento (12 semanas)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-refs">
+      <strong>Referencias normativas:</strong> OMS (2000) — obesidad abdominal · Ashwell &amp; Hsieh (2005) — cintura/talla · ACC/AHA (2017) — clasificación tensional · Durnin &amp; Womersley (1974) — % grasa · IPAQ (2005) — actividad física
+    </div>
+    <div class="footer-stamp">
+      PERFIL-TÉCNICO-v1.0<br>
+      Uso académico e investigativo
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<button class="print-btn no-print" onclick="window.print()">🖨 Imprimir / PDF</button>
+
+</body>
+</html>
